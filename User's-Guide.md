@@ -17,7 +17,7 @@ Checking the checkboxes will filter your results to certain codebooks
 
 
 
-Since some datasets have multiple versions, some codebooks may be grouped together, as show here:
+Since some datasets have multiple versions, some codebooks may be grouped together, as shown here:
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/4.png)
 
 
