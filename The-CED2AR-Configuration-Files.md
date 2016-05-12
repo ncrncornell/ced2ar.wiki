@@ -1,4 +1,5 @@
-The config files are found in the source code under:
+# CED2AR Configuration
+The primary config files are found in the source code under:
 /profiles/{profile name}/config.properties. 
 
 When CED2AR is built the file can also be changed after being deployed to Tomcat:
@@ -44,6 +45,36 @@ So 0 59 23 * * * will run everyday at 11:59:00pm
 **pwd.hash** - hash of password for admin account under default authentication type
 
 **authentication.type**= Either: OPENID,OAUTH2,DEFAULT. OPENID and OAUTH2 require additional configuration
+
+# User Authorization
+
+CED2AR currently doesn't allow automated user signup; authorized users must be manually added to [WEB-INF/classes/ced2ar-user-config.properties](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/resources/ced2ar-user-config.properties). For instance, for Google OAuth2, this would include Google-provided e-mail addresses:
+
+```
+ced2ar.roles=ROLE_USER,ROLE_ADMIN
+
+# SpringSecurity is  authenticating users with their account identity url as the user name.
+# The account identity url is what you are going to get when you call request.getRemoteUser().
+
+authorized.ROLE_USER.users=a_user@gmail.com,another_user@gmail.com
+authorized.ROLE_ADMIN.users=ced2ar.admin@gmail.com,another.admin@gmail.com
+```
+
+Note that additional configuration is needed for Google OAuth2. Briefly:
+
+1. Go to https://console.developers.google.com/project and create a new project
+2. Click on 'Credentials' and click on 'Create new Client Id'. Google will create a new client id, client secret.
+3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should be replaced with server address with https)
+4. Click on 'Consent Screen' and enter
+ * email adddress
+ * product name (this should be same as the project name)
+
+5. Copy the client id, client secret and redirect uri into a notepad.
+Add those values into the config.properties file in the profile
+ * oauth2.clientId=
+ * oauth2.clientSecret=
+ * oauth2.preEstabledUrl=
+
 
 
 
