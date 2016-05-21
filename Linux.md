@@ -1,0 +1,71 @@
+# Ubuntu
+
+SSH to the production server and ensure software packages are up to date. (`sudo apt-get update`)
+
+Make sure JDK 7+ is installed, e.g.:
+
+```
+sudo apt-get install openjdk-7-jre
+```
+
+Switch the default jvm to JDK 7. Note the path the installation. By default it is, /usr/lib/jvm/java-7-openjdk-i386/  Set the `JAVA_HOME` variable in /usr/share/tomcat7/bin/cataina.sh to this value.
+`sudo update-alternatives --config java`
+
+Install Tomcat 7, Tomcat 7 admin
+```
+sudo apt-get install tomcat7
+sudo apt-get install tomcat7-admin
+```
+
+Add tomcat manager admin to /var/lib/tomcat7/conf/tomcat-users.xml. (See comments in code)
+
+Change tomcat to port 80:
+
+```
+sudo touch /etc/authbind/byport/80
+sudo chmod 500 /etc/authbind/byport/80
+sudo chown tomcat7 /etc/authbind/byport/80
+```
+
+Add the following to /usr/share/tomcat7/bin/setenv.sh
+```sh
+CATALINA_OPTS="-Djava.net.preferIPv4Stack=true"
+export JAVA_OPTS="-Dfile.encoding=UTF-8 -Xms128m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=256m"
+```
+Note the second line is memory settings for tomcat. These are the minimum requirements.
+
+Add the following to /etc/default/tomcat7
+```
+AUTHBIND=yes
+```
+Change the port number to 80 in /etc/tomcat7/server.xml
+
+```xml
+<!-- <connector port"8080" ... -->
+<connector port"80" ...
+```
+
+In the same connector element, add the following arguments for compression:
+
+```xml
+compression="on"
+compressionMinSize="800"
+noCompressionUserAgents="gozilla,traviata"
+compressableMimeType="text/html,text/xml,text/plain, text/css, application/js"
+```
+
+Change the following to /usr/share/tomcat7/bin/startup.sh
+
+```sh
+#Original:
+# exec "$PRGDIR"/"$EXECUTABLE" start "$@"
+#New:
+exec authbind --deep "$PRGDIR"/"$EXECUTABLE" start "$@"
+```
+
+Restart Tomcat
+```
+sudo /etc/init.d/tomcat7 restart
+```
+
+Open `[hostname]/manager` in a browser and authenticate with previously set credentials.
