@@ -1,4 +1,4 @@
-Fronting Tomcat with Apache Httpd server will enable better security and load balancing.
+[Fronting Tomcat](http://people.apache.org/~mturk/docs/article/ftwai.html) with Apache Httpd server will enable better security and load balancing.
 
 Following steps describe how to install Apache2 httpd webserver and configure it to front Tomcat.  We are going to use mod-jk connector for connecting Apache Webserver to Tomcat.
 
