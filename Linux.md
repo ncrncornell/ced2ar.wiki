@@ -94,3 +94,35 @@ sudo /etc/init.d/tomcat7 restart
 
 Open `[hostname]/manager` in a browser and authenticate with previously set credentials.
 
+###  Tomcat startup
+
+All web files are in /var/lib/tomcat7/webapps.
+
+Tomcat should auto-start. To manually start tomcat, type e.g.:
+
+```
+sudo /etc/init.d/tomcat7 start
+```
+
+To manually stop the server, cd to $BASE/services, and type
+
+```
+sudo /etc/init.d/tomcat7 stop
+```
+
+### One-time update
+To update all packages currently installed:
+```
+sudo apt-get dist-upgrade
+sudo reboot
+```
+
+### Auto-updates
+
+To enable install the auto update distribution and reboot the server.
+```
+sudo apt-get install cron-apt
+```
+
+You can verify this will be run daily by checking for the existence of `/etc/cron.daily/apt`.  You can edit the schedule of cron-apt in `/etc/cron.d/cron-apt` and the configuration in `/etc/cron-apt/config`. Activity can be checked in `/var/log/cron-apt/log`, including verification that `dist-upgrade` is being run.
+
