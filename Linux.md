@@ -1,8 +1,32 @@
-# Ubuntu
+# Basic OS Setup
+
+Once the server OS has been installed, you might want to do the following:
+
+* Create generic user accounts (rather than root)
+* Upload SSH public keys
+* Add new users to sudo (visudo with NOPASSWD: option):
+
+```
+# Allow members of group sudo to execute any command
+%sudo   ALL=(ALL:ALL) NOPASSWD: ALL# Allow members of group sudo to execute any command
+%sudo   ALL=(ALL:ALL) NOPASSWD: ALL
+```
+* Modify SSH daemon to require keys, disallow password logins
+
+```
+# Change to no to disable tunnelled clear text passwords
+PasswordAuthentication no
+```
+* Optional: add Google Authenticator authentication
+* Update the system
+
+# Distribution-specific notes
+
+## Ubuntu
 
 SSH to the production server and ensure software packages are up to date. (`sudo apt-get update`)
 
-Make sure JDK 7+ is installed, e.g.:
+Make sure Java 7+ is installed, e.g.:
 
 ```
 sudo apt-get install openjdk-7-jre
@@ -69,3 +93,4 @@ sudo /etc/init.d/tomcat7 restart
 ```
 
 Open `[hostname]/manager` in a browser and authenticate with previously set credentials.
+
