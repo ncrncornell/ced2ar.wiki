@@ -22,7 +22,7 @@ PasswordAuthentication no
 
 # Distribution-specific notes
 
-Different versions of each distribution may contain slight differences, which may not be explicitly explicitly addressed in the notes below. Additional instructions or version-specific notes are welcome.
+Different versions of each distribution may have variations in procedure that aren't explicitly addressed below; notes on these differences are welcome.
 
 ## Ubuntu
 
