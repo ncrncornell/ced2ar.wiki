@@ -32,14 +32,13 @@ Make sure Java 7+ is installed, e.g.:
 sudo apt-get install openjdk-7-jre
 ```
 
-Switch the default jvm to JDK 7. Note the path the installation. By default it is, /usr/lib/jvm/java-7-openjdk-i386/  Set the `JAVA_HOME` variable in /usr/share/tomcat7/bin/cataina.sh to this value.
-`sudo update-alternatives --config java`
-
-Install Tomcat 7, Tomcat 7 admin
+Install Tomcat and Tomcat admin:
 ```
 sudo apt-get install tomcat7
 sudo apt-get install tomcat7-admin
 ```
+
+Switch the default jvm to the newly installed JDK. Note the path the installation by running `sudo update-alternatives --config java`. It should be under /usr/lib/jvm/, e.g. /usr/lib/jvm/java-7-openjdk-i386.  Set the `JAVA_HOME` variable in /usr/share/tomcat7/bin/cataina.sh to this value.
 
 Add tomcat manager admin to /var/lib/tomcat7/conf/tomcat-users.xml. (See comments in code)
 
