@@ -22,6 +22,8 @@ PasswordAuthentication no
 
 # Distribution-specific notes
 
+Different versions of each distribution may contain slight differences, which may not be explicitly explicitly addressed in the notes below. Additional instructions or version-specific notes are welcome.
+
 ## Ubuntu
 
 SSH to the production server and ensure software packages are up to date. (`sudo apt-get update`)
@@ -40,7 +42,7 @@ sudo apt-get install tomcat7-admin
 
 Switch the default jvm to the newly installed JDK. Note the path the installation by running `sudo update-alternatives --config java`. It should be under /usr/lib/jvm/, e.g. /usr/lib/jvm/java-7-openjdk-i386.  Set the `JAVA_HOME` variable in /usr/share/tomcat7/bin/cataina.sh to this value.
 
-Add tomcat manager admin to /var/lib/tomcat7/conf/tomcat-users.xml. (See comments in code)
+Add tomcat manager admin to /var/lib/tomcat7/conf/tomcat-users.xml (follow the instructions in the comments in tomcat-users.xml).
 
 Change tomcat to port 80:
 
