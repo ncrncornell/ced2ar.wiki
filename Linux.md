@@ -58,6 +58,8 @@ CATALINA_OPTS="-Djava.net.preferIPv4Stack=true"
 export JAVA_OPTS="-Dfile.encoding=UTF-8 -Xms128m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=256m"
 ```
 Note the second line is memory settings for tomcat. These are the minimum requirements.
+Also, the permsize arguments can be [removed in Java 8+](http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8).
+
 
 Add the following to /etc/default/tomcat7
 ```
