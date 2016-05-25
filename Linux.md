@@ -51,7 +51,7 @@ sudo mkdir /opt/tomcat
 sudo tar xzvf apache-tomcat-8*tar.gz -C /opt/tomcat --strip-components=1
 
 cd /opt/tomcat
-sudo chgrp -R tomcat conf
+sudo chgrp -R tomcat conf webapps
 sudo chmod g+rwx conf
 sudo chmod g+r conf/*
 sudo chown -R tomcat webapps/ work/ temp/ logs/
@@ -83,7 +83,7 @@ Change tomcat to port 80:
 ```
 sudo touch /etc/authbind/byport/80
 sudo chmod 500 /etc/authbind/byport/80
-sudo chown tomcat8 /etc/authbind/byport/80
+sudo chown tomcat /etc/authbind/byport/80
 ```
 
 Add the following to /etc/default/tomcat if you are using Ubuntu < 15.04:
