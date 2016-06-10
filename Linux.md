@@ -78,7 +78,7 @@ Add tomcat manager admin to /opt/tomcat/conf/tomcat-users.xml (follow the instru
   <user username="admin" password="***" roles="manager-gui,manager-script"/>
 ```
 
-Change tomcat to port 80:
+Change tomcat to port 80 (substitute 80 with 443 for HTTPS):
 
 ```
 sudo touch /etc/authbind/byport/80
@@ -86,7 +86,7 @@ sudo chmod 500 /etc/authbind/byport/80
 sudo chown tomcat /etc/authbind/byport/80
 ```
 
-Add the following to /etc/default/tomcat if you are using Ubuntu < 15.04:
+Add the following to /etc/default/tomcat:
 ```
 AUTHBIND=yes
 ```
