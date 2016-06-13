@@ -78,7 +78,7 @@ Add tomcat manager admin to /opt/tomcat/conf/tomcat-users.xml (follow the instru
   <user username="admin" password="***" roles="manager-gui,manager-script"/>
 ```
 
-Change tomcat to port 80 (substitute 80 with 443 for HTTPS):
+Change tomcat to port 80 (also do 443 for HTTPS):
 
 ```
 sudo touch /etc/authbind/byport/80
@@ -91,7 +91,7 @@ Add the following to /etc/default/tomcat:
 AUTHBIND=yes
 ```
 
-Change the port number to 80 in /opt/tomcat/server.xml
+Change the port number to 80 in /opt/tomcat/server.xml; if you are using SSL you can add another connector element for port 443. You will probably want to have `redirectPort="443"` set in the port-80 connector element if using SSL in order to prevent insecure connections.
 
 ```xml
 <!-- <connector port"8080" ... -->
