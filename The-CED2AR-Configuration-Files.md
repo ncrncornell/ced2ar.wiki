@@ -42,7 +42,7 @@ _Bug report settings are as follows:_
 **pdf.generator.scheduled.task.cron.interval** -Seconds Minutes Hours Day_of_week Month Year
 So 0 59 23 * * * will run everyday at 11:59:00pm
 
-**pwd.hash** - hash of password for admin account under default authentication type
+**pwd.hash** - SHA-1 hash of password for admin account under default authentication type; due to (presumably) differences in character encoding, running `echo <password> | sha1sum` will not give the desired result. Try a Java-based utility such as this [online tool](http://www.sha1-online.com/) or, for better security, run the accompanied code on your own system.
 
 **authentication.type**= Either: OPENID,OAUTH2,DEFAULT. OPENID and OAUTH2 require additional configuration
 
