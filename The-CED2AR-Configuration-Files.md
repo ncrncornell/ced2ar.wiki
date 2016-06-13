@@ -16,7 +16,7 @@ For example, if the admin user has a password of admin, encoding admin:admin in 
 
 Changing the passwords in the CED2AR config file also require changing the passwords in BaseX. See details here: https://github.com/ncrncornell/ced2ar/tree/master/BaseXTemplate
 
-Find a base 64 encoder here: https://www.base64encode.org/
+In UNIX you can do e.g. `echo "admin:admin" | base64`, or you can find a base 64 encoder [online](https://www.base64encode.org/).
 
 **basex.generate.random.passwords** - If ced2ar generates a random admin password on startup. Leave off.
 
