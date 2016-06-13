@@ -14,7 +14,7 @@ baseXDB - The URL to the BaseX web application used as a database
 **baseXReaderHash,basex.writer.hash,basex.admin.hash** - Base 64 hashes of service account credentials. Formatted with the syntax user:password.
 For example, if the admin user has a password of admin, encoding admin:admin in BaseX yields YWRtaW46YWRtaW4=
 
-Changing the passwords in the CED2AR config file also require changing the passwords in BaseX. See details here: https://github.com/ncrncornell/ced2ar/tree/master/BaseXTemplate
+Changing the passwords in the CED2AR config file also require changing the passwords in BaseX (see [here](https://github.com/ncrncornell/ced2ar/tree/master/BaseXTemplate)).
 
 In UNIX you can do e.g. `echo "admin:admin" | base64`, or you can find a base 64 encoder [online](https://www.base64encode.org/).
 
