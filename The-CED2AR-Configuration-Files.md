@@ -48,7 +48,7 @@ So 0 59 23 * * * will run everyday at 11:59:00pm
 
 # User Authorization
 
-CED2AR currently doesn't allow automated user signup; authorized users must be manually added to [WEB-INF/classes/ced2ar-user-config.properties](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/resources/ced2ar-user-config.properties). For instance, for Google OAuth2, this would include Google-provided e-mail addresses:
+CED2AR currently doesn't allow automated user signup; authorized users must be manually added to [WEB-INF/classes/ced2ar-user-config.properties](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/resources/ced2ar-user-config.properties). For instance, for Google OAuth2, this would include Google-provided e-mail addresses, and for ORCID, the ORCID IDs:
 
 ```
 ced2ar.roles=ROLE_USER,ROLE_ADMIN
@@ -56,27 +56,52 @@ ced2ar.roles=ROLE_USER,ROLE_ADMIN
 # SpringSecurity is  authenticating users with their account identity url as the user name.
 # The account identity url is what you are going to get when you call request.getRemoteUser().
 
-authorized.ROLE_USER.users=a_user@gmail.com,another_user@gmail.com
+authorized.ROLE_USER.users=a_user@gmail.com,another_user@gmail.com,0000-000X-YYYY-ZZZZ
 authorized.ROLE_ADMIN.users=ced2ar.admin@gmail.com,another.admin@gmail.com
 ```
 
-Note that additional configuration is needed for Google OAuth2. Briefly:
+## OAuth2
+Note that additional configuration is needed for OAuth2 with Google or ORCID. Briefly:
+
+As noted above, the autentication type should be set to `OAUTH2` for the `authenticationType` property. Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
+
+```
+authenticationType=OAUTH2
+supportedOauth2Providers=GOOGLE ORCID
+authorizationStorage=PROPERTIES_FILE
+```
+
+Set `authCode` in config.properties as follows:
+
+```
+#OAUTH2 Configuration
+authCode=authorization_code
+```
+
+### Google
 
 1. Go to https://console.developers.google.com/project and create a new project
 2. Click on 'Credentials' and click on 'Create new Client Id'. Google will create a new client id, client secret.
-3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should be replaced with server address with https)
+3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should have the base URL replaced accordingly for your server)
 4. Click on 'Consent Screen' and enter
- * email adddress
- * product name (this should be same as the project name)
-
-5. Copy the client id, client secret and redirect uri into a notepad.
+     * email adddress
+     * product name (this should be same as the project name)
+5. Copy the client id, client secret and redirect URI and store them somewhere safe.
 Add those values into the config.properties file in the profile
- * oauth2.clientId=
- * oauth2.clientSecret=
- * oauth2.preEstabledUrl=
+     * `oauth2.clientId=`
+     * `oauth2.clientSecret=`
+     * `oauth2.preEstabledUrl=`
 
+### ORCID
 
+1. Go to http://orcid.org/content/register-client-application-2 and register the appropriate type of API credentials
+2. After filling out other project info, in the 'Redirect URIs' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should have the base URL replaced accordingly for your server)
+3. Copy the client id, client secret and redirect URI and store them somewhere safe.
+Add those values into the config.properties file in the profile  
+     * `oauth2.clientId=`
+     * `oauth2.clientSecret=`
+     * `oauth2.preEstabledUrl=`
 
-
+4. To add more redirect_uris to the project in the future, visit https://orcid.org/developer-tools
 
 
