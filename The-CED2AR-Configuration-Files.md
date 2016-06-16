@@ -82,7 +82,7 @@ authCode=authorization_code
 
 1. Go to https://console.developers.google.com/project and create a new project
 2. Click on 'Credentials' and click on 'Create new Client Id'. Google will create a new client id, client secret.
-3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should have the base URL replaced accordingly for your server)
+3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login - the http://localhost:8080 part should have the base URL replaced accordingly for your server.
 4. Click on 'Consent Screen' and enter
      * email adddress
      * product name (this should be same as the project name)
@@ -95,7 +95,7 @@ Add those values into the config.properties file in the profile
 ### ORCID
 
 1. Go to http://orcid.org/content/register-client-application-2 and register the appropriate type of API credentials
-2. After filling out other project info, in the 'Redirect URIs' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login.  ( http://localhost:8080 part should have the base URL replaced accordingly for your server)
+2. After filling out other project info, in the 'Redirect URIs' section please enter http://localhost:8080/ced2ar-web/orcid_oauth2_login - the http://localhost:8080 part should have the base URL replaced accordingly for your server.
 3. Copy the client id, client secret and redirect URI and store them somewhere safe.
 Add those values into the config.properties file in the profile  
      * `oauth2.clientId=`
