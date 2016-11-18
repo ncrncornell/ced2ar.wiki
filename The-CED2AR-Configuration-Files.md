@@ -7,6 +7,8 @@ When CED2AR is built the file can also be changed after being deployed to Tomcat
 
 If you imported the source code to your IDE, and ran in through Tomcat, CED2AR might be deployed under wtpwebapps in the Tomcat directory, rather than the webapps directory.
 
+The appearance of CED2AR (primarily the banner color and text) is controlled based on the hostname in `WEB-INF/tags/main.tag`.
+
 ## Description of fields
 
 baseXDB - The URL to the BaseX web application used as a database
