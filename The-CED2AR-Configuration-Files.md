@@ -30,6 +30,8 @@ In UNIX you can do e.g. `echo "admin:admin" | base64`, or you can find a base 64
 
 **env.restricted ** - if true, the application will use local js/css
 
+**openAccess** - if true, any user who authenticates with e.g. OAuth2 or ORCID assumes a user role. This is useful for wiki (crowd-sourced) servers.
+
 **pwd.israndom** - Creates random admin password, and locks down entire application on startup
 
 _Bug report settings are as follows:_
@@ -61,6 +63,8 @@ ced2ar.roles=ROLE_USER,ROLE_ADMIN
 authorized.ROLE_USER.users=a_user@gmail.com,another_user@gmail.com,0000-000X-YYYY-ZZZZ
 authorized.ROLE_ADMIN.users=ced2ar.admin@gmail.com,another.admin@gmail.com
 ```
+
+If you want any user that authenticates with an OAuth2 account as above to have access to the system (e.g. for demoing or crowd sourcing), then you can set `openAccess` to `true` in ced2ar-web-config.properties (see above).
 
 ## OAuth2
 Note that additional configuration is needed for OAuth2 with Google or ORCID. Briefly:
