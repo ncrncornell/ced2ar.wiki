@@ -40,7 +40,7 @@ The only difference is that there are only 3 elements in the string array rather
 
 Now two XSL files must be changed in order to expose these fields in the interface, both for regular display and for editing. This document assumes basic knowledge of XSL or ability to follow patterns present in the XSL code.
 
-The first file will be located under the regular XSL directory at `Source/src/main/webapp/xsl/`. Most likely it will be either `variable.xsl` or `codebook.xsl`. Find the location in the document where you want your element displayed and add code in like this:
+The first file will be located under the regular XSL directory at `Source/src/main/webapp/xsl/`. Most likely it will be either `variable.xsl` or `codebook.xsl`. Find the location in the document where you want your element displayed and insert code. Here is the example block for exposing the "Universe" field under a variable:
 
 ```xsl
 <xsl:if test="codeBook/var/universe != ''">
@@ -57,7 +57,7 @@ The first file will be located under the regular XSL directory at `Source/src/ma
 
 Generally, this XSL checks if the item is present in the XML it is parsing, then creates some HTML with a static header that you specify (should match the display name you put in the valid fields list) and then under that copies the value of the node specified by the xpath of your field. The exact code will vary field to field, but there should be ample examples in the file to get the display that you want.
 
-Next, the XSL for the editing interface must be changed. This file will be located under the editing XSL directory at `Source/src/main/webapp/xslEdit/`. Most likely it will be either `variableEdit.xsl` or `codebookEdit.xsl`. Find the location in the document where you want your element displayed and add code in like this:
+Next, the XSL for the editing interface must be changed. This file will be located under the editing XSL directory at `Source/src/main/webapp/xslEdit/`. Most likely it will be either `variableEdit.xsl` or `codebookEdit.xsl`. Find the location in the document where you want your element displayed insert code. Below is the example block again for the "Universe" field:
 
 ```xsl
 <p class="lb2">
@@ -78,7 +78,9 @@ Next, the XSL for the editing interface must be changed. This file will be locat
 </p>
 ```
 
-This code is a bit more complex than that for displaying the field. In general, it checks whether your field already exists. If it does, then it displays the value with a pencil icon and a link to edit that field (make sure to put the `f=` parameter in both URLs equal to the field name you specified in the valid fields list). If the field doesn't exist, then it displays just a plus icon and sets the `a=` parameter to true (add = true). This structure works for single elements and attributes but if you have plural elements or attributes, you always want to have the link to append another element and so the code should be structured as such. Below is an example of a plural element (using functions defined at the top of the XSL file for editing and adding) where each element is shown, each is editable, and you can always add more:
+This code is a bit more complex than that for displaying the field. In general, it checks whether your field already exists. If it does, then it displays the value with a pencil icon and a link to edit that field (make sure to put the `f=` parameter in both URLs equal to the field name you specified in the valid fields list). If the field doesn't exist, then it displays just a plus icon and sets the `a=` parameter to true (add = true). 
+
+This structure works for single elements and attributes but if you have plural elements or attributes, you always want to have the link to append another element. Below is an example of a plural element (using functions defined at the top of the XSL file for editing and adding) where each element is shown, each is editable, and you can always add more:
 
 ```xsl
 <p id="DocumentProducer" class="value4">
