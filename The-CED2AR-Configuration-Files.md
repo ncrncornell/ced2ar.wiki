@@ -52,7 +52,7 @@ So 0 59 23 * * * will run everyday at 11:59:00pm
 
 # User Authorization
 
-CED2AR currently doesn't allow automated user signup; authorized users must be manually added to [WEB-INF/classes/ced2ar-user-config.properties](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/resources/ced2ar-user-config.properties). For instance, for Google OAuth2, this would include Google-provided e-mail addresses, and for ORCID, the ORCID IDs:
+CED2AR currently doesn't allow automated user signup, though on crowd-sourced servers any user with an OAuth2 account of a specified type may login (see `openAccess`); authorized users must be manually added to [WEB-INF/classes/ced2ar-user-config.properties](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/resources/ced2ar-user-config.properties). For instance, for Google OAuth2, this would include Google-provided e-mail addresses, and for ORCID, the ORCID IDs:
 
 ```
 ced2ar.roles=ROLE_USER,ROLE_ADMIN
@@ -69,7 +69,7 @@ If you want any user that authenticates with an OAuth2 account as above to have 
 ## OAuth2
 Note that additional configuration is needed for OAuth2 with Google or ORCID. Briefly:
 
-As noted above, the autentication type should be set to `OAUTH2` for the `authenticationType` property. Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
+As noted above, the authentication type should be set to `OAUTH2` for the `authenticationType` property. Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
 
 ```
 authenticationType=OAUTH2
