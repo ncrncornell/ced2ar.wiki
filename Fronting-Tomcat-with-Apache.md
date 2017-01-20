@@ -20,7 +20,7 @@ Following steps describe how to install Apache2 httpd webserver and configure it
 4. Update contents of /etc/apache2/mods-available/.jk.conf by updating line containing JkWorkersFile directive to  to 'JkWorkersFile /etc/apache2/jk_workers.properties'.  This will inform Apache jk-mod connector to use the worker defined in step3
 5. Update contents of /etc/apache/sites-enabled/000-default file by adding a directive 'JkMount /CED2AR-web/ CED2AR_worker' within in the <VirtualHost *:80>  tag.
 6. Configure Tomcat by adding the line `<Connector port="8009" protocol="AJP/1.3" redirectPort="8443" />` with in the tag `<Service name="Catalina">` in /var/lib/tomcat7/conf/server.xml. This enable apache2 to talk to tomcat.
-7. Disable tomcat serving on post 8080 by commenting following section in /var/lib/tomcat7/conf/server.xml
+7. Disable tomcat serving on port 8080 by commenting following section in /var/lib/tomcat7/conf/server.xml
     ```
     <Connector port="8080" protocol="HTTP/1.1"  connectionTimeout="20000"  URIEncoding="UTF-8"  redirectPort="8443" />
     ```
