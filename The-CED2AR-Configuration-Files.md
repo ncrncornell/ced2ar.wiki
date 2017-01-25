@@ -13,12 +13,12 @@ The appearance of CED2AR (primarily the banner color and text) is controlled bas
 
 baseXDB - The URL to the BaseX web application used as a database
 
-**baseXReaderHash,basex.writer.hash,basex.admin.hash** - Base 64 hashes of service account credentials. Formatted with the syntax user:password.
+**baseXReaderHash,basex.writer.hash,basex.admin.hash** - Base 64 encodings of service account credentials. Formatted with the syntax user:password.
 For example, if the admin user has a password of admin, encoding admin:admin in BaseX yields YWRtaW46YWRtaW4=
 
 Changing the passwords in the CED2AR config file also require changing the passwords in BaseX (see [here](https://github.com/ncrncornell/ced2ar/tree/master/BaseXTemplate)).
 
-In UNIX you can do e.g. `echo "admin:admin" | base64`, or you can find a base 64 encoder [online](https://www.base64encode.org/).
+In UNIX you can do e.g. `echo -n "admin:admin" | base64`, or you can find a base 64 encoder [online](https://www.base64encode.org/).
 
 **basex.generate.random.passwords** - If ced2ar generates a random admin password on startup. Leave off.
 
@@ -37,7 +37,7 @@ In UNIX you can do e.g. `echo "admin:admin" | base64`, or you can find a base 64
 _Bug report settings are as follows:_
 **bug.report.email** - Admin to send to
 **bug.report.sender** - Account to send from
-**bug.report.pwd** - Base64 hash of password
+**bug.report.pwd** - Base64 encoding of password
 **bug.report.enable** - If bug reporting is turned on
 
 **schema.uri** - DDI schema URL, do not change
@@ -46,7 +46,7 @@ _Bug report settings are as follows:_
 **pdf.generator.scheduled.task.cron.interval** -Seconds Minutes Hours Day_of_week Month Year
 So 0 59 23 * * * will run everyday at 11:59:00pm
 
-**pwd.hash** - SHA-1 hash of password for admin account under default authentication type; due to (presumably) differences in character encoding, running `echo <password> | sha1sum` will not give the desired result. Try a Java-based utility such as this [online tool](http://www.sha1-online.com/) or, for better security, run the accompanied code on your own system.
+**pwd.hash** - SHA-1 hash of password for admin account under default authentication type `echo -n 'password here' | sha1sum`. Alternatively, try a Java-based utility such as this [online tool](http://www.sha1-online.com/) or, for better security, run the accompanied code on your own system.
 
 **authentication.type**= Either: OPENID,OAUTH2,DEFAULT. OPENID and OAUTH2 require additional configuration
 
