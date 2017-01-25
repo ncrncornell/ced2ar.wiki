@@ -11,7 +11,7 @@ The appearance of CED2AR (primarily the banner color and text) is controlled bas
 
 ## Description of fields
 
-baseXDB - The URL to the BaseX web application used as a database
+baseXDB - The URL to the BaseX web application used as a database. For best security, run locally on the same system with a port that is not exposed.
 
 **baseXReaderHash,basex.writer.hash,basex.admin.hash** - Base 64 encodings of service account credentials. Formatted with the syntax user:password.
 For example, if the admin user has a password of admin, encoding admin:admin in BaseX yields YWRtaW46YWRtaW4=
