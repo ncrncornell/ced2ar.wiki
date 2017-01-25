@@ -32,7 +32,7 @@ Clicking on a variable name shows that variable's details
 
 
 
-Viewing Titlepage Information
+### Viewing Titlepage Information
 Study and document level details, or Titlepage information can be viewed by clicking any codebook name that is a hyperlink, or by clicking browse by codebook.
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/7.png)
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/8.png)
@@ -44,7 +44,7 @@ The titlepage view gives in depth information on the data and metadata such as a
 
 
 
-Editing
+##Editing
 When viewing a titlepage or variable details page, editing mode can be enabled by clicking the pencil icon:
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/10.png)
 
@@ -68,7 +68,18 @@ Some fields only support plain text
 Other more detailed fields support hyperlinks, lists and more
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/14.png)
 
+### Video: Editing a variable description
+[![Editing variable descriptions](http://img.youtube.com/vi/ru1YCAbYhqY/0.jpg)](http://www.youtube.com/watch?v=ru1YCAbYhqY)
 
+### Video: Creating and populating a variable group
+[![Creating and populating a variable group](http://img.youtube.com/vi/97VVLPQSDkg/0.jpg)](http://www.youtube.com/watch?v=97VVLPQSDkg)
 
-Workflow Documentation
+### Video: Adding a new codebook or updating an existing codebook
+[![Adding a new codebook or updating an existing codebook](http://img.youtube.com/vi/3vyHWl9slMM/0.jpg)](http://www.youtube.com/watch?v=3vyHWl9slMM)
+
+### Video: Merging crowdsourced changes to a codebook 
+CED2AR has the ability to combine crowdsourced edits with official edits. Here's a brief demo. Note that it requires a particular setup for at least two servers, not described in this video.
+[![Merging crowdsourced changes to a codebook ](http://img.youtube.com/vi/kNcMHTXZgyk/0.jpg)](http://www.youtube.com/watch?v=kNcMHTXZgyk)
+
+# Workflow Documentation
 Coming soon!
