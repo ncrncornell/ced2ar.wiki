@@ -82,32 +82,35 @@ The Study page sub tabs are:
 * _Data_ – Displays the View Variables link to the Search Variables page.  Same behavior as Browse by Codebook.
 * _Other Material_ – The tab is in place, but turned off by default. (Currently, CED2AR does not expose any /otherMat elements.)  Content could be added by following instructions in the “Adding content via XSL” below.
 
-**Note**: A site administrator can turn both Browse by tabs on or one off.  The site admin can also change the name of the browse tabs to suite the site’s needs.  The Browse by Study subtabs can also be turned on/off and the tab names can be changed.  
+**Note**: A site administrator can enable one or both Browse by tabs.  The site admin can also change the name of the browse tabs to suite the site’s needs.  The Browse by Study subtabs can also be turned on/off and the tab names can be changed.  
 
 #### Browse by Study Screenshots
 If the _Browse by Study_ tab is enabled for the site, it will be displayed on the main tab.
 
-Add file links
+[[images/CDR-157-Main.png]]
 
 ##### List of Codebook Studies
 
-
+[[images/CDR-157-Studies.png]]
 
 ##### Study Tab
 
-
+[[images/CDR-157-Tab Study.png]]
 
 ##### Doc Tab
-
-
+[[images/CDR-157-Tab Doc.png]]
 
 ##### File Tab
 
-
+[[images/CDR-157-Tab File.png]]
 
 ##### Data Tab
 
+[[images/CDR-157-Tab Data.png]]
 
+Clicking on the "View Variables" link displays the Variables page.
+
+[[images/CDR-157-View Variables page.png]]
 
 
 #### Adding content via XSL
