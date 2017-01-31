@@ -111,3 +111,44 @@ Add those values into the config.properties file in the profile
 4. To add more redirect_uris to the project in the future, visit https://orcid.org/developer-tools
 
 
+# UI Navigation Customization
+
+These properties are used to display/hide navigation tabs and the names of those tabs.  
+
+* Setting a ui nav (bar/tab) item to true displays that tab.  Setting it to false removes that tab.  Allowable values: true, false.
+* Any of the .label properties can be set to any name you want to suit your environment.
+
+## UI Navigation Bar properties
+These are top level navigation items that can be set.
+
+**ui.nav.bar.browse.codebook** - If true, displays the _Browse by Codebook_ tab.  Default: true
+
+**ui.nav.bar.browse.codebook.label** – Tab label.  Default: Browse by Codebook
+
+**ui.nav.bar.browse.study** - If true, displays the _Browse by Study_ tab.  Default: true
+
+**ui.nav.bar.browse.study.label** – Tab label.  Default: Browse by Study
+
+##UI Navigation Tab properties
+If your site is using the _Browse by Study_ tab (ui.nav.bar.browse.study=true), you can set these subtabs on the …/study page. (aka DDI tabs).  
+
+**ui.nav.tab.doc** - If true, displays the _Doc_ tab.  Default: true
+
+**ui.nav.tab.doc.label** – Tab label.  Default: Doc
+
+**ui.nav.tab.stdy** - If true, displays the _Study_ tab.  Default: true.  (Cannot be set to false.)
+
+**ui.nav.tab.stdy.label** – Tab label.  Default: Study
+
+**ui.nav.tab.file** - If true, displays the _File_ tab.  Default: true
+
+**ui.nav.tab.file.label** – Tab label.  Default: File
+
+**ui.nav.tab.data** - If true, displays the _Data_ tab.  Default: true
+
+**ui.nav.tab.data.label** – Tab label.  Default: Data
+
+**ui.nav.tab.otherMat** - If true, displays the _Other Material_ tab.  Currently, CED2AR does not expose any /otherMat elements so this is turned off.  Default: false
+
+**ui.nav.tab.otherMat.label** – Tab label.  Default: Other Material
+
