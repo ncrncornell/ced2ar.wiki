@@ -68,6 +68,62 @@ Some fields only support plain text
 Other more detailed fields support hyperlinks, lists and more
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/14.png)
 
+### Searching by Study
+
+Another browse option displays a list of study titles.  The same codebook data is displayed, but the layout is slightly different. 
+
+_Browse by Study_ displays a list of Study Titles (stdyDscr/citation/titlStmt/titl).  Clicking on a study title displays the codebook in a _tabbed horizontal_ layout.  The tabs are the DDI codebook complex types (Doc, Study, File, Data and Other Material).  The _Study_ tab is displayed first.  A user can click on any of the subtabs and display that section of the codebook.
+
+The Study page sub tabs are:
+
+* _Doc_ – Displays the exposed elements in the /docDscr section of the codebook. 
+* _Study_ – Displays the exposed elements in the /stdyDscr section of the codebook.  The Study tab is displayed first.  
+* _File_ – Displays the exposed elements in the /fileDscr section of the codebook. 
+* _Data_ – Displays the View Variables link to the Search Variables page.  Same behavior as Browse by Codebook.
+* _Other Material_ – The tab is in place, but turned off by default. (Currently, CED2AR does not expose any /otherMat elements.)  Content could be added by following instructions in the “Adding content via XSL” below.
+
+**Note**: A site administrator can turn both Browse by tabs on or one off.  The site admin can also change the name of the browse tabs to suite the site’s needs.  The Browse by Study subtabs can also be turned on/off and the tab names can be changed.  
+
+#### Browse by Study Screenshots
+If the _Browse by Study_ tab is enabled for the site, it will be displayed on the main tab.
+
+Add file links
+
+##### List of Codebook Studies
+
+
+
+##### Study Tab
+
+
+
+##### Doc Tab
+
+
+
+##### File Tab
+
+
+
+##### Data Tab
+
+
+
+
+#### Adding content via XSL
+Some site specific customization can also be done to the data displayed in the Study subtabs.  An experienced developer could add additional codebook content by using XSL (Extensible Stylesheet Language) on an existing XSL style sheet.  The style sheets used on the tabbed study page (/study) are:
+* doc.xsl
+* study.xsl
+* file.xsl
+* otherMat.xsl
+
+It is highly recommended that you keep a backup copy of your changes to any modified files.  A future release may replace these stylesheets.
+
+
+
+
+## Videos
+
 ### Video: Editing a variable description
 [![Editing variable descriptions](http://img.youtube.com/vi/ru1YCAbYhqY/0.jpg)](http://www.youtube.com/watch?v=ru1YCAbYhqY)
 
