@@ -152,3 +152,9 @@ If your site is using the _Browse by Study_ tab (ui.nav.bar.browse.study=true), 
 
 **ui.nav.tab.otherMat.label** – Tab label.  Default: Other Material
 
+
+# Configuration Properties page screenshot
+
+NOTE: Some configuration property changes may not take immediate effect.  In these cases, you will need to stop and restart the CED2AR application OR the Tomcat server.
+
+[[images/CDR-157-config-page.png]]
