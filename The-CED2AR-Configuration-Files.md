@@ -88,11 +88,11 @@ authCode=authorization_code
 
 1. Go to https://console.developers.google.com/project and create a new project
 2. Click on 'Credentials' and click on 'Create new Client Id'. Google will create a new client id, client secret.
-3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login - the http://localhost:8080 part should have the base URL replaced accordingly for your server.
+3. In the 'redirect uris' section please enter http://localhost:8080/ced2ar-web/google_oauth2_login - the http://localhost:8080 part should have the base URL replaced accordingly for your server. Note that leaving it as "localhost" will not work - it must be a public address.
 4. Click on 'Consent Screen' and enter
      * email adddress
      * product name (this should be same as the project name)
-5. Copy the client id, client secret and redirect URI and store them somewhere safe.
+5. Copy the client id, client secret and redirect (callback) URI and store them somewhere safe.
 Add those values into the config.properties file in the profile
      * `oauth2.clientId=`
      * `oauth2.clientSecret=`
