@@ -1,9 +1,9 @@
-#Exposing New Fields
+# Exposing New Fields
 
 In the current version of CED2AR, the fields that are available for viewing and editing are hardcoded into the service layer and the frontend. In order to expose new fields, simple edits must be made to a few files.
 
 ---
-###Editing the Service Layer
+### Editing the Service Layer
 
 In both of the service layer files to be edited, you must add the field you want to expose to a list of "Valid Fields", which requires the name of the field, xpath, type (single attribute, plural element, etc.), and display name.
 
