@@ -93,7 +93,7 @@ This structure works for single elements and attributes but if you have plural e
 </p>
 ```
 
-NOTE: The 'multi' flag in the call to the cdr:field function is NOT an argument to indicate that this is a plural element. It is an argument to indicate that multiple attributes are edited within this single element. For regular plural elements leave that argument empty with ''. More documentation about these function will be posted soon.
+NOTE: The 'multi' flag in the call to the cdr:field function is NOT an argument to indicate that this is a plural element. It is an argument to indicate that multiple attributes are edited within this single element. For regular plural elements leave that argument empty with ' '. 
 
 [Here](https://github.com/ncrncornell/ced2ar/commit/897a770421b0dc412c9fdb7516a8c068ad142214#diff-a613d51993e2428790f55b0ebb4950e7) is a link to a commit which shows the necessary edits made to expose the 'Universe' field under a variable. 
 
