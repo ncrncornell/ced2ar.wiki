@@ -32,6 +32,13 @@ In UNIX you can do e.g. `echo -n "admin:admin" | base64`, or you can find a base
 
 **openAccess** - if true, any user who authenticates with e.g. OAuth2 or ORCID assumes a user role. This is useful for wiki (crowd-sourced) servers.
 
+**accessMode** - Configures the access restrictions for various pages in CED2AR. The currently supported options are:
+
+* `UserDefault`: No access restrictions for browse-oriented pages. Edit pages require either User or Admin access, depending on the nature of the edits.
+* `AdminOnly`: A user must be logged in as an admin to access any page. This is primarily used for codebook-development servers where crowd-sourced edits are curated and edited by administrators.
+
+
+
 **pwd.israndom** - Creates random admin password, and locks down entire application on startup
 
 _Bug report settings are as follows:_
