@@ -3,7 +3,7 @@
 CED2AR is a metadata repository to document datasets in the social science domain.
 Searching and Browsing
 
-##Viewing Variables
+## Viewing Variables
 The search box allows for variable level search
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/1.png)
 
@@ -44,7 +44,7 @@ The titlepage view gives in depth information on the data and metadata such as a
 
 
 
-##Editing
+## Editing
 When viewing a titlepage or variable details page, editing mode can be enabled by clicking the pencil icon:
 ![](https://www.ncrn.cornell.edu/wp-content/uploads/2015/09/10.png)
 
