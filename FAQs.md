@@ -44,20 +44,21 @@ You can also check github [Issues](/ncrncornell/ced2ar/issues) page to see if an
 
 #### Q: Cannot upload codebooks.
 #### Q: I saw a cog under Codebooks.  When I entered my login credentials, I got the following error.  What do I do?
-**<userId>**
-**Access denied.  You don't have permission to access this page.**
+    <userId>
+    Access denied.  You don't have permission to access this page.
 
-If you have never logged into the system before, you may not be set up to edit codebooks.
+If you have _never_ logged into the system before, you may not be set up to edit codebooks.
 
 To upload or edit codebooks (in CED2AR) you need to be Authenticated and Authorized.
-1) Authentication is performed using OAuth 2.0.  You need to have a google id OR an ORCID id to authenticated into CED2AR.
+1) You need to have a google id OR an ORCID id to be authenticated into CED2AR.  (Authentication is performed using OAuth 2.0.)
 2) Authorization is performed by adding your google id and/or ORCID id into the ced2ar-user-config.properties file.  
-  	      Your site administrator needs to perform the following action.
-  	      "authorized users must be manually added to WEB-INF/classes/ced2ar-user-config.properties. "   from https://github.com/ncrncornell/ced2ar/wiki/The-CED2AR-Configuration-Files
-2a) If you only need to edit codebooks, your id needs to be added the to authorized.ROLE_USER line.
-2b) If you need to do more than edit codebooks, such as change config parameters, your id needs to be added the to authorized.ROLE_ADMIN.users line.
 
-3) The application (ced2ar-web) or application server (ex. tomcat) needs to be restarted for this change to take effect.
+3) Your site administrator needs to perform the following action.
+  "authorized users must be manually added to WEB-INF/classes/ced2ar-user-config.properties." from [The-CED2AR-Configuration-Files](/ncrncornell/ced2ar/wiki/The-CED2AR-Configuration-Files).
+If you only need to edit codebooks, your id needs to be added the to authorized.ROLE_USER line.
+If you need to do more than edit codebooks, such as change config parameters, your id needs to be added the to authorized.ROLE_ADMIN.users line. 
+
+4) The application (ced2ar-web) or application server (ex. tomcat) needs to be restarted for this change to take effect.
   	 
   	 
   	
