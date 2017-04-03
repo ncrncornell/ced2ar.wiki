@@ -7,11 +7,11 @@ If you can't find an answer here, please take a look at the [Issues](/ncrncornel
 #### Q: How do I upload a codebook into CED2AR?
 First, you need to have access to the CED2AR application.  You also need to have the privilege to upload codebook files.  
 
-Here is a video link [Uploading a codebook into CED2AR](https://www.youtube.com/watch?v=3vyHWl9slMM) uploading an .xml file.
+Here is a video link [Uploading a codebook into CED2AR](https://www.youtube.com/watch?v=MiWTFhaFSGI) (using an .xml file).
 
-There are some more video links in the [User’s Guide](https://github.com/ncrncornell/ced2ar/wiki/User's-Guide).  
+There are more video links in the [User’s Guide](https://github.com/ncrncornell/ced2ar/wiki/User's-Guide).  
 
-#### Q: Can I get a CED2AR codebook a PDF format?
+#### Q: Can I get a CED2AR codebook in PDF format?
 Yes.  Select the desired codebook in CED2AR.  Click the page icon in the upper right side of the page.  (The icon's hover text is: "Download as PDF".)  In most browsers, the <codebookTitle>.pdf file will be in your Downloads folder.
 
 #### Q: Can CED2AR convert a codebook, in PDF format, that could be uploaded into CED2AR? as a codebook?
@@ -32,10 +32,10 @@ In either case, an end user site can add the missing elements to the view and/or
 There are several possibilities:
 
 1) The most likely case is that the element that contains the value is not exposed by the page you are looking at.
-  Search the corresponding .jsp and .xsl file for the element name you are looking for.  If it is not found, chances are it is not exposed.  (See Dev Guide ....)
+  Search the corresponding .jsp and .xsl file for the element name you are looking for.  If it is not found, chances are it is not exposed.  Look at [Exposing New Fields in the Interface](/ncrncornell/ced2ar/wiki/Exposing-New-Fields-in-the-Interface). 
   If it is listed, proceed to the next step.
 
-2) The element value did not get loaded into CED2AR.  Check to make sure the value is in the CED2AR codebook's .xml file.  You can do this by using the CED2AR api.  Here is an example using Postman to see the xml returned by the REST api. (add example here)
+2) The element value did not get loaded into CED2AR.  Check to make sure the value is in the CED2AR codebook's .xml file.  You can do this by using the [CED2AR API](https://demo.ncrn.cornell.edu/ced2ar-web/docs/api).  Here is an example using Postman to see the xml returned by the REST api. (add example here).  You can also use curl.
     
 3) If it is none of the above, then it is possible that the CED2AR search functionality has a problem.  Please report it on github.
      
@@ -43,6 +43,8 @@ You can also check github [Issues](/ncrncornell/ced2ar/issues) page to see if an
      
 
 #### Q: Cannot upload codebooks.
+See next question.
+
 #### Q: I saw a cog under Codebooks.  When I entered my login credentials, I got the following error.  What do I do?
     <userId>
     Access denied.  You don't have permission to access this page.
@@ -50,13 +52,13 @@ You can also check github [Issues](/ncrncornell/ced2ar/issues) page to see if an
 If you have _never_ logged into the system before, you may not be set up to edit codebooks.
 
 To upload or edit codebooks (in CED2AR) you need to be Authenticated and Authorized.
-1) You need to have a google id OR an ORCID id to be authenticated into CED2AR.  (Authentication is performed using OAuth 2.0.)
-2) Authorization is performed by adding your google id and/or ORCID id into the ced2ar-user-config.properties file.  
+1) You need to have a Google id OR an ORCID id to be authenticated into CED2AR.  (Authentication is performed using OAuth 2.0.)
+2) Authorization is performed by adding your Google id and/or ORCID id into the ced2ar-user-config.properties file.  
 
 3) Your site administrator needs to perform the following action.
   "authorized users must be manually added to WEB-INF/classes/ced2ar-user-config.properties." from [The-CED2AR-Configuration-Files](/ncrncornell/ced2ar/wiki/The-CED2AR-Configuration-Files).
 If you only need to edit codebooks, your id needs to be added the to authorized.ROLE_USER line.
-If you need to do more than edit codebooks, such as change config parameters, your id needs to be added the to authorized.ROLE_ADMIN.users line. 
+If you need to do more than edit codebooks, such as change configuration parameters, your id needs to be added to the authorized.ROLE_ADMIN.users line. 
 
 4) The application (ced2ar-web) or application server (ex. tomcat) needs to be restarted for this change to take effect.
   	 
