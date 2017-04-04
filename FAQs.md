@@ -1,7 +1,5 @@
 # Frequently Asked Questions (FAQ)
 
-Here is a collection of some of the questions that have been asked.  
-
 If you can't find an answer here, please take a look at the [Issues](/ncrncornell/ced2ar/issues) page.
 
 #### Q: How do I upload a codebook into CED2AR?
