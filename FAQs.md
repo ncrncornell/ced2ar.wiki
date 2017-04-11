@@ -33,7 +33,7 @@ There are several possibilities:
   Search the corresponding .jsp and .xsl file for the element name you are looking for.  If it is not found, chances are it is not exposed.  Look at [Exposing New Fields in the Interface](/ncrncornell/ced2ar/wiki/Exposing-New-Fields-in-the-Interface). 
   If it is listed, proceed to the next step.
 
-2) The element value did not get loaded into CED2AR.  Check to make sure the value is in the CED2AR codebook's .xml file.  You can do this by using the [CED2AR API](https://demo.ncrn.cornell.edu/ced2ar-web/docs/api).  Here is an example using Postman to see the xml returned by the REST api. (add example here).  You can also use curl.
+2) The element value did not get loaded into CED2AR.  Check to make sure the value is in the CED2AR codebook's .xml file.  You can do this by using the [CED2AR API](https://demo.ncrn.cornell.edu/ced2ar-web/docs/api).  [Here is an example using Postman](https://github.com/ncrncornell/ced2ar/wiki/images/PostmanGETssbv51.png) to see the xml returned by the REST api.  You can also use curl.
     
 3) If it is none of the above, then it is possible that the CED2AR search functionality has a problem.  Please report it on github.
      
