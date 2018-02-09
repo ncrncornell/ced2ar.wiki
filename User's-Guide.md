@@ -2,6 +2,12 @@
 
 CED2AR is a metadata repository to document datasets in the social science domain.
 
+- [Searching and Browsing](#user-content-searching-and-browsing) 
+- [Viewing Titlepage Information](#user-content-viewing-titlepage-information) 
+- [Editing](#user-content-editing) 
+- [Searching by Study](#user-content-searching-by-study) 
+- [Videos](#user-content-videos)  
+
 # Searching and Browsing
 
 ## Viewing Variables
