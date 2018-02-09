@@ -6,6 +6,7 @@ CED2AR is a metadata repository to document datasets in the social science domai
 - [Viewing Titlepage Information](#user-content-viewing-titlepage-information) 
 - [Editing](#user-content-editing) 
 - [Searching by Study](#user-content-searching-by-study) 
+- [Manage codebooks](#user-content-manage-codebooks)
 - [Videos](#user-content-videos)  
 
 # Searching and Browsing
@@ -129,6 +130,19 @@ Some site specific customization can also be done to the data displayed in the S
 
 It is highly recommended that you keep a backup copy of your changes to any modified files.  A future release may replace these stylesheets.
 
+## Manage codebooks
+Clicking on the _gear_ icon, in the _Browse by Codebook_ page, displays the _Manage codebooks_ page.  Depending on the configuration of the instance, CED2AR will ask you to login with some form of authentication. 
+
+The _Manage codebooks_ page provides multiple management functions.  Each function is on a separate tab.  The tabs are:
+
+* _Upload_ - Upload a DDI-C codebook.
+* _Update_ - Update an existing codebook.
+* _Delete_ - Delete an existing codebook.
+* _Settings_ - Set the default version for a codebook.
+* _git Versions_ - Version Control Functions: Status page, Merge Crowdsourced Edits
+* _Create_ - Create a DDI-C codebook from an existing dataset (Stata or SPSS) and automatically load it into the CED2AR database.
+
+The following screenshot shows the _Manage codebooks_ page and the six tabs.  The new _+Create_ tab is displayed.
 
 
 
