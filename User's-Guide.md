@@ -144,6 +144,7 @@ The _Manage codebooks_ page provides multiple management functions.  Each functi
 
 The following screenshot shows the _Manage codebooks_ page and the six tabs.  The new _+Create_ tab is displayed.
 
+[[images/edit-codebooks-create-tab-v2900.png]]
 
 
 ## Videos
@@ -159,6 +160,7 @@ The following screenshot shows the _Manage codebooks_ page and the six tabs.  Th
 
 ### Video: Merging crowdsourced changes to a codebook 
 CED2AR has the ability to combine crowdsourced edits with official edits. Here's a brief demo. Note that it requires a particular setup for at least two servers, not described in this video.
+
 [![Merging crowdsourced changes to a codebook ](http://img.youtube.com/vi/kNcMHTXZgyk/0.jpg)](http://www.youtube.com/watch?v=kNcMHTXZgyk)
 
 # Workflow Documentation
