@@ -1,4 +1,11 @@
 # CED2AR Configuration
+
+- [Description of fields](#user-content-description-of-fields)
+- [User Authorization](#user-content-user-authorization)
+- [UI Navigation Customization](#user-content-ui-navigation-customization)
+- [Services](#user-content-services)
+- [Configuration Properties page](#user-content-configuration-properties-page)
+
 The primary config files are found in the source code under:
 /profiles/{profile name}/config.properties. 
 
@@ -120,7 +127,7 @@ Add those values into the config.properties file in the profile
 
 # UI Navigation Customization
 
-These properties are used to display/hide navigation tabs and the names of those tabs.  
+These properties are used to display/hide navigation tabs and the names of those tabs.  Look at the [Configuration Properties page](#user-content-configuration-properties-page) screenshot before reading this section.  The screenshot is easier to understand than these dry property definitions.
 
 * Setting a ui nav (bar/tab) item to true displays that tab.  Setting it to false removes that tab.  Allowable values: true, false.
 * Any of the .label properties can be set to any name you want to suit your environment.
@@ -136,7 +143,7 @@ These are top level navigation items that can be set.
 
 **ui.nav.bar.browse.study.label** – Tab label.  Default: Browse by Study
 
-##UI Navigation Tab properties
+## UI Navigation Tab properties
 If your site is using the _Browse by Study_ tab (ui.nav.bar.browse.study=true), you can set these subtabs on the …/study page. (aka DDI tabs).  
 
 **ui.nav.tab.doc** - If true, displays the _Doc_ tab.  Default: true
@@ -160,8 +167,35 @@ If your site is using the _Browse by Study_ tab (ui.nav.bar.browse.study=true), 
 **ui.nav.tab.otherMat.label** – Tab label.  Default: Other Material
 
 
-# Configuration Properties page screenshot
+# Services
+
+### ced2ardata2ddi (data2ddi)
+
+A new SOA service has been added to support the conversion of datasets into DDI-C codebook format.  The service receives a message with a dataset file and returns an xml response in DDI-C codebook format.  The dataset file can be a Stata (.sav) or SPSS (.dta) file.
+
+This _experimental_ service is used in the _Create_ tab on the _Manage codebooks_ page.  There is an about page that you can hit to see if the service up and the version number.  Hitting  https://localhost:8080/ced2ardata2ddi/ returns the about page.
+  - By default, the service runs in the same tomcat container as CED2AR.  
+  - If you are running multiple instances of CED2AR, the system administrator could run a single instance of this service and point the other CED2AR instances to the one running the service.
+  - System administrators have the option of turning off/unchecking this service. 
+    - If the administrator unchecks the service, the _Create_ tab will _not_ be displayed to users.  
+  - To install/uninstall this service, the administrator needs to go into the tomcat manager page and install/uninstall the ced2ardata2ddi application.
+
+
+These are the properties used for the data2ddi (ced2ardata2ddi) service and the default values.  You can set them using the _Configuration Properties_ page.  See the [Configuration Properties page](#user-content-configuration-properties-page) screenshot.
+
+**data2ddiSvc**  - If true, displays the _Create_ tab on the _Manage codebooks_ page.  Default: true
+
+**data2ddiUrl** - URL for the data2ddi service.  This may need to be modified by the system administrator to work for the environment.  The default value is set for a generic tomcat server environment.  Default:  http://localhost:8080/ced2ardata2ddi/data2ddi
+
+```
+data2ddiSvc=true
+data2ddiUrl=http://localhost:8080/ced2ardata2ddi/data2ddi
+```
+
+# Configuration Properties page
+
+Many properties can be modified with the Configuration Properties page.  The remaining properties are in: ced2ar-web/WEB-INF/classes/ced2ar-web-config.properties, ced2ar-web-beans.xml, or log4j.properties
 
 NOTE: Some configuration property changes may not take immediate effect.  In these cases, you will need to stop and restart the CED2AR application OR the Tomcat server.
 
-[[images/CDR-157-config-page.png]]
+[[images/config-page-v2900.png]]
