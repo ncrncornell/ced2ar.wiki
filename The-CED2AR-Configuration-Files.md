@@ -112,6 +112,20 @@ Add those values into the config.properties file in the profile
      * `oauth2.clientSecret=`
      * `oauth2.preEstabledUrl=`
 
+Example with sensitive strings replaces with Xs:
+
+```
+googleDefaultFilterURL=google_oauth2_login
+googleClientId=xxxxxxxxxx.apps.googleusercontent.com
+googleClientSecret=XXXXXXXXXXXXXXx
+googleAccessTokenURL=https://accounts.google.com/o/oauth2/token
+googleAuthURL=https://accounts.google.com/o/oauth2/auth
+googleTokenURL=https://www.googleapis.com/oauth2/v1/tokeninfo
+googlePreEstabledURL=https://demo.ncrn.cornell.edu/ced2ar-web/google_oauth2_login
+googleInfoReq=email
+googlePersonInfoURL=https://www.googleapis.com/plus/v1/people/me
+```
+
 ### ORCID
 
 1. Go to http://orcid.org/content/register-client-application-2 and register the appropriate type of API credentials
@@ -123,6 +137,20 @@ Add those values into the config.properties file in the profile
      * `oauth2.preEstabledUrl=`
 
 4. To add more redirect_uris to the project in the future, visit https://orcid.org/developer-tools
+
+Example with sensitive strings replaced with Xs:
+
+```
+orcidDefaultFilterURL=orcid_oauth2_login
+orcidClientId=APP-XXXXXXXXXXXX
+orcidClientSecret=XXXXXXXXXXXXXXXXXXX
+orcidAccessTokenURL=https://pub.orcid.org/oauth/token
+orcidAuthURL=https://orcid.org/oauth/authorize
+orcidTokenURL=https://api.orcid.org/oauth/token
+orcidPreEstabledURL=https://demo.ncrn.cornell.edu/ced2ar-web/orcid_oauth2_login
+orcidInfoReq=/authenticate
+orcidPersonInfoURL=https://pub.orcid.org/v1.2
+```
 
 
 # UI Navigation Customization
