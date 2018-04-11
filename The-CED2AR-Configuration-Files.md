@@ -18,6 +18,8 @@ The appearance of CED2AR (primarily the banner color and text) is controlled bas
 
 ## Description of fields
 
+**Note that many field values are case sensitive.**
+
 baseXDB - The URL to the BaseX web application used as a database. For best security, run locally on the same system with a port that is not exposed.
 
 **baseXReaderHash,basex.writer.hash,basex.admin.hash** - Base 64 encodings of service account credentials. Formatted with the syntax user:password.
@@ -83,13 +85,15 @@ If you want any user that authenticates with an OAuth2 account as above to have 
 ## OAuth2
 Note that additional configuration is needed for OAuth2 with Google or ORCID. Briefly:
 
-As noted above, the authentication type should be set to `OAUTH2` for the `authenticationType` property (other values that are supported are `OPENID` and `DEFAULT` [(source link)](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/java/edu/ncrn/cornell/ced2ar/api/data/Config.java#L395-L412). Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
+As noted above, the authentication type should be set to `OAUTH2` for the `authenticationType` property (other values that are supported are `OPENID` and `DEFAULT` [(source link)](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/java/edu/ncrn/cornell/ced2ar/api/data/Config.java#L395-L412). Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one; currently one or more of `GOOGLE` or `ORCID`). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
 
 ```
 authenticationType=OAUTH2
 supportedOauth2Providers=GOOGLE ORCID
 authorizationStorage=PROPERTIES_FILE
 ```
+
+`authorizationStorage` [can be set to](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/java/edu/ncrn/cornell/ced2ar/api/data/Config.java#L414-L427) `BASEX` so that users and admins are stored in BASEX.
 
 Set `authCode` in config.properties as follows:
 
@@ -117,7 +121,7 @@ Example with sensitive strings replaces with Xs:
 ```
 googleDefaultFilterURL=google_oauth2_login
 googleClientId=xxxxxxxxxx.apps.googleusercontent.com
-googleClientSecret=XXXXXXXXXXXXXXx
+googleClientSecret=XXXXXXXXXXXXXX
 googleAccessTokenURL=https://accounts.google.com/o/oauth2/token
 googleAuthURL=https://accounts.google.com/o/oauth2/auth
 googleTokenURL=https://www.googleapis.com/oauth2/v1/tokeninfo
