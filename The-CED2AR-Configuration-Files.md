@@ -83,7 +83,7 @@ If you want any user that authenticates with an OAuth2 account as above to have 
 ## OAuth2
 Note that additional configuration is needed for OAuth2 with Google or ORCID. Briefly:
 
-As noted above, the authentication type should be set to `OAUTH2` for the `authenticationType` property. Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
+As noted above, the authentication type should be set to `OAUTH2` for the `authenticationType` property (other values that are supported are `OPENID` and `DEFAULT` [(source link)](https://github.com/ncrncornell/ced2ar/blob/master/Source/src/main/java/edu/ncrn/cornell/ced2ar/api/data/Config.java#L395-L412). Add a space-separated list of OAUTH2 providers to `supportedOauth2Providers` (at least one). To use the user authorization properties file mentioned above, change `authorizationStorage` accordingly:
 
 ```
 authenticationType=OAUTH2
