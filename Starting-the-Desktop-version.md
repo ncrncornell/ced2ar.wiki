@@ -14,3 +14,6 @@ CED²AR can be run as a stand-alone "desktop" app. This works on Windows, Mac, a
 ```
 * Open up a browser, and enter `localhost:8080/ced2ar-web/`
 * In the prompt, enter user `admin` and the password from the text above
+
+## Convenience script
+https://gist.github.com/larsvilhuber/f8492e84c9fb0f6215a32ce308d4d82b
