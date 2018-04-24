@@ -5,6 +5,7 @@
 - [UI Navigation Customization](#user-content-ui-navigation-customization)
 - [Services](#user-content-services)
 - [Configuration Properties page](#user-content-configuration-properties-page)
+- [Configuration Examples](#user-content-configuration-examples)
 
 The primary config files are found in the source code under:
 /profiles/{profile name}/config.properties. 
@@ -231,3 +232,46 @@ Many properties can be modified with the Configuration Properties page.  The rem
 NOTE: Some configuration property changes may not take immediate effect.  In these cases, you will need to stop and restart the CED2AR application OR the Tomcat server.
 
 [[images/config-page-v2900.png]]
+
+# Configuration Examples
+
+CED2AR has 77 properties that can be set.  The number you need, depends on the type of system you want and your configuration choices.  Type roughly translates to the `crowdSourcingRole` property.  
+
+Below are the types with a quick description and a link to an example config file.  The example config files have been modified using the following notation:
+
+* `<domain>` - Your domain.  _Example:_ ncrn.cornell.edu
+* `<gitProvider>` - Your git Provider (and organization).  _Example:_ bitbucket.org/ncrncornell
+* `<MasterServerName>` Your Master (main) server name.  _Example:_ prod
+* `<WikiServerName>` - Your Wiki (crowdsourcing) server name.  _Example:_ wiki-prod
+* `<xxx>` - Supply your sensitive (hash/password/id) value.
+* `<removeServerName>` - Your remote server name. Only for a Development environment under unusual development/testing.
+
+Use these example files as a guide to help you set up your actual ced2ar-web-config.properties file.
+
+_Remember to back up your configuration files before making changes._
+
+## Development
+This is the simplest and also the default config file.  It allows a java developer to get the CED2AR application up and running on a developer’s laptop.  This is a simple stand-alone system. It does not do any crowdsourcing or OAuth2 authorization.  
+* `crowdSourcingRole=none`
+
+[Development config example](https://github.com/ncrncornell/ced2ar/wiki/examples/ced2ar-web-config.development.properties)
+
+
+## Master
+The master contains its own set of codebooks.  The master can look at changes that occur on the wiki system.
+* `crowdSourcingRole=master`
+* It is configured to work with a wiki system.
+* It uses git to help manage versioning.
+* This particular system is configured to use two OAuth2 providers: GOOGLE and ORCID.
+
+[Master config example](https://github.com/ncrncornell/ced2ar/wiki/examples/ced2ar-web-config.master.properties)
+
+## Wiki
+The wiki (aka crowdsourcing) is usually a public facing system that allows authenticated users to make changes/comments on a codebook in the wiki system.
+* `crowdSourcingRole=wiki`
+* It is configured to work with a master system.
+* It uses git to help manage versioning.
+* This particular system is configured to use one OAuth2 provider: ORCID.
+
+[Wiki config example](https://github.com/ncrncornell/ced2ar/wiki/examples/ced2ar-web-config.wiki.properties)
+
