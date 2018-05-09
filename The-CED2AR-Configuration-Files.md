@@ -254,7 +254,7 @@ _Remember to back up your configuration files before making changes._
 This is the simplest and also the default config file.  It allows a java developer to get the CED2AR application up and running on a developer’s laptop.  This is a simple stand-alone system. It does not do any crowdsourcing or OAuth2 authorization.  
 * `crowdSourcingRole=none`
 
-[Development config example](https://github.com/ncrncornell/ced2ar/blob/master/Examples/v2.9.0.0/ced2ar-web-config.development.properties)
+[Development config example](https://raw.githubusercontent.com/ncrncornell/ced2ar/master/Examples/v2.9.0.0/ced2ar-web-config.development.properties)
 
 
 ## Master
@@ -264,7 +264,7 @@ The master contains its own set of codebooks.  The master can look at changes th
 * It uses git to help manage versioning.
 * This particular system is configured to use two OAuth2 providers: GOOGLE and ORCID.
 
-[Master config example](https://github.com/ncrncornell/ced2ar/blob/master/Examples/v2.9.0.0/ced2ar-web-config.master.properties)
+[Master config example](https://raw.githubusercontent.com/ncrncornell/ced2ar/master/Examples/v2.9.0.0/ced2ar-web-config.master.properties)
 
 ## Wiki
 The wiki (aka crowdsourcing) is usually a public facing system that allows authenticated users to make changes/comments on a codebook in the wiki system.
@@ -273,5 +273,5 @@ The wiki (aka crowdsourcing) is usually a public facing system that allows authe
 * It uses git to help manage versioning.
 * This particular system is configured to use one OAuth2 provider: ORCID.
 
-[Wiki config example](https://github.com/ncrncornell/ced2ar/blob/master/Examples/v2.9.0.0/ced2ar-web-config.wiki.properties)
+[Wiki config example](https://raw.githubusercontent.com/ncrncornell/ced2ar/master/Examples/v2.9.0.0/ced2ar-web-config.wiki.properties)
 
