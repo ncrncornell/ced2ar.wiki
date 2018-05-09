@@ -46,11 +46,9 @@ In UNIX you can do e.g. `echo -n "admin:admin" | base64`, or you can find a base
 
 **basex.allow.change.passwords=** If the /config UI allows the admin to change BaseX passwords after deployment
 
-**e.api** - Editing api location, do not change
-
 **port** - port on which the applications runs
 
-**env.restricted ** - if true, the application will use local js/css
+**env.restricted** - if true, the application will use local js/css
 
 **openAccess** - if true, any user who authenticates with e.g. OAuth2 or ORCID assumes a user role. This is useful for wiki (crowd-sourced) servers.
 
