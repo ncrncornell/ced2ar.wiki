@@ -19,7 +19,19 @@ The appearance of CED2AR (primarily the banner color and text) is controlled bas
 
 ## Description of fields
 
+**All config property/field definitions are now in the [Source/src/main/resources/ced2ar-web-config.properties](https://raw.githubusercontent.com/ncrncornell/ced2ar/master/Source/src/main/resources/ced2ar-web-config.properties) file.**
+
+* Each property has a one line definition.  
+
+* Processes or more complex interactions between properties are listed below.  
+
+* Definitions in other locations are deprecated.
+
+* To _view_ only the metadata, do a grep on the file.  `grep -h '#' <path>/Source/src/main/resources/ced2ar-web-config.properties`
+
+
 **Note that many field values are case sensitive.**
+
 
 baseXDB - The URL to the BaseX web application used as a database. For best security, run locally on the same system with a port that is not exposed.
 
