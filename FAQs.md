@@ -9,6 +9,18 @@ Here is a video link [Uploading a codebook into CED2AR](https://www.youtube.com/
 
 There are more video links in the [User’s Guide](https://github.com/ncrncornell/ced2ar/wiki/User's-Guide).  
 
+
+For command-line or API-based uploads, another mechanism is provided via a [RESTful interface](https://github.com/ncrncornell/ced2ar/blob/a8c0c5de9d257cfe7a3e36b82be31d66c0d298e5/Source/src/main/java/edu/ncrn/cornell/ced2ar/eapi/rest/endpoints/EditCodebooksEndpoints.java#L67-L116). Here is an example of how to use this in cURL:
+
+```bash
+curl -v -L -i \
+     --user "admin:admin" \
+     -F "user=beb82@cornell.edu" \
+     -F "handle=acs2009" \
+     -F "label=ACS_2009" \
+     -F "file=@ACS_2009_Public_Use_File.xml" \
+     -X POST http://localhost:8888/ced2ar-web/erest/codebooks/acs2009/v1
+```
 #### Q: Can I get a CED2AR codebook in PDF format?
 Yes.  Select the desired codebook in CED2AR.  Click the page icon in the upper right side of the page.  (The icon's hover text is: "Download as PDF".)  In most browsers, the <codebookTitle>.pdf file will be in your Downloads folder.
 
