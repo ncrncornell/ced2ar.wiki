@@ -287,13 +287,12 @@ The wiki (aka crowdsourcing) is usually a public facing system that allows authe
 [Wiki config example](https://raw.githubusercontent.com/ncrncornell/ced2ar/master/Examples/v2.9.0.0/ced2ar-web-config.wiki.properties)
 
 ## Generate PDF Files page
-This page allows an administrator the ability to generate pdf files for all the codebooks in the BaseX database.
-
-This uses the same functionality that the scheduled cron job does, except it runs immediately.
+This page allows an administrator the ability to generate pdf files for all the codebooks in the BaseX database.  
+This uses the same generation functionality that the scheduled cron job does, except it runs immediately.
 (The method for scheduled cron job is: edu.ncrn.cornell.ced2ar.eapi.PDFGenerator.taskGeneratePDF())
 
 * Just click the *Generate PDFs* button.  
 * Wait until you see a green message box.  
-  * Message example: "Complete. generatePDFsAll took 22 Seconds"
+  * Example: "Complete. generatePDFsAll took 22 Seconds"
 
 Add image
